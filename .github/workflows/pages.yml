@@ -31,10 +31,10 @@ jobs:
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
-        with:
-          # Enable Pages for this repository if it is not already enabled,
-          # so the first run does not need a manual settings change.
-          enablement: true
+        # Pages must be enabled once for this repository under
+        # Settings -> Pages -> Build and deployment -> Source: GitHub Actions.
+        # The workflow's own GITHUB_TOKEN cannot create the Pages site, so
+        # this cannot be automated from the workflow itself.
 
       - name: Build the site
         # pandoc ships preinstalled on GitHub-hosted runners. It converts the
