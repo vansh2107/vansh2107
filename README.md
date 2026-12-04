@@ -35,6 +35,17 @@ I work best end-to-end: understanding the problem in the data, then engineering 
 
 ## Featured Work
 
+### NEXUS-AI — Software Verification & Mutation Testing Engine
+`Python` `pytest` `Hypothesis` `Cosmic Ray` `Typer` `GitHub Actions`
+
+An independent software verification engine that challenges Python codebases rather than trusting that they compile or that their tests are sufficient. It runs a test suite in an isolated subprocess with timeout and output limits, statically analyzes test-to-source relationships, applies mutations to measure whether the suite actually detects defects, and emits schema-validated JSON and Markdown evidence reports. Backed by 177 passing tests, seven architecture decision records, and CI across Python 3.12 and 3.13.
+
+*Status: pre-1.0 (Alpha) — the CLI, reports, and mutation engine work; the API is not yet stable.*
+
+[View on GitHub](https://github.com/vansh2107/NEXUS-AI)
+
+---
+
 ### Remonk Reminder — Full-Stack Productivity Web App
 `React` `TypeScript` `Firebase` `Supabase` `Capacitor` `Gemini` `Groq`
 
@@ -67,15 +78,6 @@ User Input Command? ──YES──> Instant Execution
 
 ---
 
-### NEXUS-AI — Software Verification & Mutation Testing Engine
-`Python` `pytest` `Hypothesis` `Cosmic Ray` `Typer` `GitHub Actions`
-
-An independent software verification engine that challenges Python codebases rather than trusting that they compile or that their tests are sufficient. It runs a test suite in an isolated subprocess with timeout and output limits, statically analyzes test-to-source relationships, applies mutations to measure whether the suite actually detects defects, and emits evidence-based JSON and Markdown reports.
-
-*Currently in active development — repository opens up shortly.*
-
----
-
 ## Skills & Tools
 
 | Domain | Technologies |
@@ -83,6 +85,7 @@ An independent software verification engine that challenges Python codebases rat
 | **Programming** | Python · SQL · JavaScript · TypeScript · Java · C · C++ |
 | **Data Analysis & Statistics** | Pandas · NumPy · Excel · PivotTables · EDA · Data Cleaning · Preprocessing · Statistics & Probability |
 | **Machine Learning & AI** | scikit-learn · RandomForest · LinearRegression · Gemini · Groq · Ollama · Hypothesis |
+| **Software Quality & Testing** | pytest · Mutation Testing (Cosmic Ray) · Property-Based Testing (Hypothesis) · Static Analysis · Test Coverage |
 | **Data Visualization** | Matplotlib · Seaborn · Streamlit · Power BI · Tableau |
 | **Full-Stack & Web** | React · Next.js · HTML · CSS · PHP · Laravel · Vite |
 | **Backend & Data Stores** | Firebase · Firestore · Supabase · SQLite · Oracle · MongoDB |
@@ -93,7 +96,7 @@ An independent software verification engine that challenges Python codebases rat
 
 ## Currently
 
-- Building **NEXUS-AI** — a software verification and mutation testing engine
+- Building **NEXUS-AI** — a software verification and mutation testing engine *(Alpha)*
 - Developing a **Python-based automated trading system** for MetaTrader 5 (Forex & Gold)
 - Exploring **lossless compression** and custom encoding formats in VG-21C
 
