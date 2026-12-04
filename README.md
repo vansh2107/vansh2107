@@ -102,6 +102,17 @@ User Input Command? ──YES──> Instant Execution
 
 ---
 
+## Writing
+
+Longer write-ups on the projects above — the reasoning behind them, and where
+they fall short.
+
+- [A test suite that passes tells you very little](writeups/01-nexus-ai.md) — why NEXUS-AI exists, and what mutation testing actually proves
+- [The compression guarantee I could actually prove](writeups/02-vg-21-engine.md) — VG-21C's "never larger than Brotli q11" floor, and where it beats q11
+- [Two kinds of request, two different execution paths](writeups/03-jarvis.md) — J.A.R.V.I.S.'s hybrid local/cloud routing, and two bugs its tests caught
+
+---
+
 ## More Work
 
 - **Automated MT5 Trading System** — a modular Python trading system for Forex & Gold with a dedicated risk manager, pre-trade validator, signal lifecycle engine, and a backtesting layer that models realistic trading costs. *(In development — private repository.)*
