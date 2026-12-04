@@ -73,7 +73,7 @@ jobs:
           cp -r assets _site/assets
           touch _site/.nojekyll
           # Rewrite the relative write-ups links to the generated .html files.
-          sed -i 's|(writeups/\([^)]*\)\.md)|(writeups/\1.html)|g' _site/index.html
+          sed -i -E 's#\(writeups/([^)]*)\.md\)#(writeups/\1.html)#g' _site/index.html
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
