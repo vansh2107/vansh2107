@@ -36,10 +36,17 @@ jobs:
         # The workflow's own GITHUB_TOKEN cannot create the Pages site, so
         # this cannot be automated from the workflow itself.
 
+      - name: Install pandoc
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install --yes pandoc
+          pandoc --version | head -1
+
       - name: Build the site
-        # pandoc ships preinstalled on GitHub-hosted runners. It converts the
-        # Markdown sources to HTML and keeps the raw HTML that already exists
-        # in the README (the header <picture> block, badge links, and so on).
+        # pandoc converts the Markdown sources to HTML and keeps the raw HTML
+        # that already exists in the README (the header <picture> block,
+        # badge links, and so on).
         run: |
           set -euo pipefail
           mkdir -p _site/writeups
