@@ -1,0 +1,74 @@
+name: Deploy profile site to GitHub Pages
+
+# Publishes the profile README and its write-ups as a static site at
+# https://vansh2107.github.io, so the writing is reachable from a link
+# rather than only from inside the repository.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    name: Deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Build the site
+        # pandoc ships preinstalled on GitHub-hosted runners. It converts the
+        # Markdown sources to HTML and keeps the raw HTML that already exists
+        # in the README (the header <picture> block, badge links, and so on).
+        run: |
+          set -euo pipefail
+          mkdir -p _site/writeups
+
+          pandoc README.md \
+            --standalone \
+            --from=markdown+raw_html \
+            --to=html5 \
+            --css=assets/site.css \
+            --metadata title="Vansh Gandhi" \
+            --output _site/index.html
+
+          for post in writeups/*.md; do
+            name="$(basename "$post" .md)"
+            pandoc "$post" \
+              --standalone \
+              --from=markdown+raw_html \
+              --to=html5 \
+              --css=../assets/site.css \
+              --metadata title="$name" \
+              --output "_site/writeups/$name.html"
+          done
+
+          cp -r assets _site/assets
+          touch _site/.nojekyll
+          # Rewrite the relative write-ups links to the generated .html files.
+          sed -i 's|(writeups/\([^)]*\)\.md)|(writeups/\1.html)|g' _site/index.html
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
