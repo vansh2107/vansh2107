@@ -31,6 +31,10 @@ jobs:
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
+        with:
+          # Enable Pages for this repository if it is not already enabled,
+          # so the first run does not need a manual settings change.
+          enablement: true
 
       - name: Build the site
         # pandoc ships preinstalled on GitHub-hosted runners. It converts the
