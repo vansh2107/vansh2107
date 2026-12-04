@@ -56,17 +56,20 @@ jobs:
             --from=markdown+raw_html \
             --to=html5 \
             --css=assets/site.css \
-            --metadata title="Vansh Gandhi" \
+            --variable pagetitle="Vansh Gandhi" \
             --output _site/index.html
 
           for post in writeups/*.md; do
             name="$(basename "$post" .md)"
+            # Use the write-up's own heading as the browser tab title
+            # rather than its filename.
+            title="$(sed -n 's/^# //p' "$post" | head -1)"
             pandoc "$post" \
               --standalone \
               --from=markdown+raw_html \
               --to=html5 \
               --css=../assets/site.css \
-              --metadata title="$name" \
+              --variable pagetitle="$title" \
               --output "_site/writeups/$name.html"
           done
 
