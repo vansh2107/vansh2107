@@ -38,7 +38,7 @@ I work best end-to-end: understanding the problem in the data, then engineering 
 ### NEXUS-AI — Software Verification & Mutation Testing Engine
 `Python` `pytest` `Hypothesis` `Cosmic Ray` `Typer` `GitHub Actions`
 
-An independent software verification engine that challenges Python codebases rather than trusting that they compile or that their tests are sufficient. It runs a test suite in an isolated subprocess with timeout and output limits, statically analyzes test-to-source relationships, applies mutations to measure whether the suite actually detects defects, and emits schema-validated JSON and Markdown evidence reports. Backed by 182 passing tests, three architecture decision records alongside a twelve-entry decision log, and CI across Python 3.12 and 3.13. Published to PyPI as `nexus-ai`.
+An independent software verification engine that challenges Python codebases rather than trusting that they compile or that their tests are sufficient. It runs a test suite in an isolated subprocess with timeout and output limits, statically analyzes test-to-source relationships, applies mutations to measure whether the suite actually detects defects, and emits schema-validated JSON and Markdown evidence reports. Backed by 182 passing tests, three architecture decision records alongside a twelve-entry decision log, and CI across Python 3.12 and 3.13. Published to PyPI as `nexus-veritas`.
 
 *Status: pre-1.0 (Alpha) — the CLI, reports, and mutation engine work; the API is not yet stable.*
 

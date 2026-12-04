@@ -62,13 +62,16 @@ it's just another green checkmark.
 ## Using it
 
 ```bash
-pip install nexus-ai
+pip install nexus-veritas
 
 nexus-ai discover ./myproject
 nexus-ai run-baseline ./myproject --output-dir ./reports
 nexus-ai analyze-tests ./myproject
 nexus-ai analyze-mutations ./myproject --max-mutations 20
 ```
+
+(The distribution is `nexus-veritas` because PyPI rejected `nexus-ai` as too
+similar to existing projects. The CLI command it installs is `nexus-ai`.)
 
 Reports come out as JSON or Markdown:
 
@@ -92,7 +95,7 @@ oversells itself is exactly the problem I'm trying to solve:
 
 ## Where it's at
 
-Apache-2.0, `pip install nexus-ai`, Python 3.12+.
+Apache-2.0, `pip install nexus-veritas`, Python 3.12+.
 
 182 passing tests, CI across Linux, macOS, and Windows on Python 3.12 and
 3.13, `py.typed` for type checkers, and a `SOURCE/` directory holding the
